@@ -1,17 +1,18 @@
-# lab1_i_am_rich
+# Lab 1: I Am Rich (`com.flutterlabs.lab1_i_am_rich`)
 
-A new Flutter project.
+Ứng dụng Flutter khởi đầu làm quen `MaterialApp`, `Scaffold`, `AppBar` và hiển thị tài nguyên ảnh cục bộ qua `AssetImage`.
 
-## Getting Started
+## Cấu trúc chính
 
-This project is a starting point for a Flutter application.
+- `lib/main.dart` — Widget `IAmRichApp` dựng `Scaffold` nền `Colors.blueGrey`, `AppBar` tiêu đề `"I Am Rich"`, ảnh giữa màn hình.
+- `assets/images/diamond.png` — Ảnh kim cương 512×512 PNG đã khai báo trong `pubspec.yaml`.
+- `test/widget_test.dart` — Kiểm tra tiêu đề AppBar và đúng đường dẫn `AssetImage`.
 
-A few resources to get you started if this is your first Flutter project:
+## Lệnh chạy & kiểm thử
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```

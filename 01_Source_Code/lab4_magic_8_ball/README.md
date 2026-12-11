@@ -1,17 +1,22 @@
-# lab4_magic_8_ball
+# Lab 4: Challenge 1 — Magic 8 Ball (`com.flutterlabs.lab4_magic_8_ball`)
 
-A new Flutter project.
+Ứng dụng dự đoán câu trả lời ngẫu nhiên với quả cầu số 8 và hiệu ứng chuyển cảnh `AnimatedSwitcher`.
 
-## Getting Started
+## Cấu trúc chính
 
-This project is a starting point for a Flutter application.
+- `lib/main.dart` — `Magic8BallApp` → `BallPage` → `Ball({this.random})`: chạm vào nút quả cầu (`Key('magic_ball_btn')`) để đổi `ballNumber` ngẫu nhiên (`1..5`) và tăng bộ đếm `askCount`.
+- `assets/images/ball1.png` .. `ball5.png` — 5 trạng thái câu trả lời (`YES`, `NO`, `ASK AGAIN LATER`, `THE ANSWER IS YES`, `I HAVE NO IDEA`).
+- `test/widget_test.dart` — Kiểm thử trạng thái khởi tạo và chuyển đổi khi bấm.
 
-A few resources to get you started if this is your first Flutter project:
+## Mở rộng tiếp
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Thêm danh sách câu trả lời tùy biến hoặc kích hoạt lắc máy qua `sensors_plus`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Lệnh chạy & kiểm thử
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```

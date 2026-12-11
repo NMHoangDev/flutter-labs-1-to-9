@@ -1,17 +1,20 @@
-# lab8_bmi_calculator
+# Lab 8: BMI Calculator (`com.flutterlabs.lab8_bmi_calculator`)
 
-A new Flutter project.
+Ứng dụng tính chỉ số BMI giao diện tối tùy biến, tách component tái sử dụng và điều hướng đa màn hình.
 
-## Getting Started
+## Cấu trúc chính
 
-This project is a starting point for a Flutter application.
+- `lib/constants.dart` — Bảng màu (`kActiveCardColour`, `kInactiveCardColour`, `kBottomContainerColour`) và `TextStyle` dùng chung.
+- `lib/calculator_brain.dart` — `CalculatorBrain({height, weight})` tính BMI và phân loại `OVERWEIGHT`, `NORMAL`, `UNDERWEIGHT`.
+- `lib/components/` — `ReusableCard`, `IconContent`, `RoundIconButton`, `BottomButton` (dùng `FaIcon`/`FaIconData` của `font_awesome_flutter ^11.0.0`).
+- `lib/screens/input_page.dart` & `results_page.dart` — Nhập giới tính, chiều cao (`Slider`), cân nặng, tuổi và chuyển sang màn kết quả qua `Navigator.push`.
+- `test/widget_test.dart` — Unit test cho 3 ngưỡng BMI và Widget test điều hướng 2 màn hình.
 
-A few resources to get you started if this is your first Flutter project:
+## Lệnh chạy & kiểm thử
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```

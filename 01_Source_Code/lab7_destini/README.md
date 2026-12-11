@@ -1,17 +1,23 @@
-# lab7_destini
+# Lab 7: Boss Level Challenge 2 — Destini (`com.flutterlabs.lab7_destini`)
 
-A new Flutter project.
+Ứng dụng kể chuyện rẽ nhánh tương tác với đồ thị 6 nút trạng thái và điều khiển hiển thị nút bấm bằng `Visibility`.
 
-## Getting Started
+## Cấu trúc chính
 
-This project is a starting point for a Flutter application.
+- `lib/story.dart` — Lớp `Story({storyTitle, choice1, choice2})`.
+- `lib/story_brain.dart` — `StoryBrain` quản lý 6 nút truyện (`0..5`), hàm chuyển nhánh `nextStory(int choiceNumber)`, `restart()`, và `buttonShouldBeVisible()` ẩn `Choice 2` ở các nhánh kết thúc (`3, 4, 5`).
+- `lib/main.dart` — `Destini` → `StoryPage` phủ ảnh nền `assets/images/background.png` cùng nút `Choice 1` (`Key('choice1_btn')`) và `Choice 2` (`Key('choice2_btn')`).
+- `test/widget_test.dart` — Kiểm thử toàn bộ các nhánh (`0→1→3`, `0→1→2→4`, `0→2→5`) và luồng Restart trên UI.
 
-A few resources to get you started if this is your first Flutter project:
+## Mở rộng tiếp
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Thêm các nút cốt truyện mới vào `StoryBrain._storyData` và cập nhật bảng chuyển trạng thái trong `nextStory()`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Lệnh chạy & kiểm thử
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```

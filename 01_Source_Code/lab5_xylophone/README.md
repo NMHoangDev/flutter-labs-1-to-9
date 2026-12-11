@@ -1,17 +1,19 @@
-# lab5_xylophone
+# Lab 5: Xylophone (`com.flutterlabs.lab5_xylophone`)
 
-A new Flutter project.
+Ứng dụng đàn Xylophone 7 phím màu cầu vồng sử dụng package `audioplayers` phát 7 nốt nhạc WAV thật (C4–B4).
 
-## Getting Started
+## Cấu trúc chính
 
-This project is a starting point for a Flutter application.
+- `lib/main.dart` — `XylophoneApp({this.onPlayNote})` quản lý vòng đời `AudioPlayer`, dựng 7 phím `Expanded` (`Key('xylophone_key_1')`..`7`) qua helper `_buildKey`.
+- `assets/audio/note1.wav` .. `note7.wav` — 7 tệp PCM WAV 44.1 kHz tổng hợp đúng tần số Đô–Si.
+- `android/gradle.properties` — Đã cấu hình `kotlin.incremental=false` để tránh lỗi khóa cache Kotlin của `audioplayers_android` trên Windows.
+- `test/widget_test.dart` — Kiểm thử bấm đủ 7 phím theo thứ tự `[1..7]` thông qua callback `onPlayNote`.
 
-A few resources to get you started if this is your first Flutter project:
+## Lệnh chạy & kiểm thử
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
